@@ -11,7 +11,7 @@ beforeAll(async () => {
   admin = await loginAs(ctx.app, 'admin');
   customer = await loginAs(ctx.app, 'customer');
 });
-afterAll(() => ctx.close());
+afterAll(() => ctx?.close());
 
 describe('lectura pública', () => {
   it('lista las categorías ordenadas con su número de productos', async () => {

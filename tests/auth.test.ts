@@ -8,7 +8,7 @@ let ctx: Awaited<ReturnType<typeof createTestContext>>;
 beforeAll(async () => {
   ctx = await createTestContext();
 });
-afterAll(() => ctx.close());
+afterAll(() => ctx?.close());
 
 describe('POST /api/v1/auth/register', () => {
   it('crea una cuenta de cliente y devuelve un token', async () => {

@@ -11,7 +11,7 @@ beforeAll(async () => {
   admin = await loginAs(ctx.app, 'admin');
   customer = await loginAs(ctx.app, 'customer');
 });
-afterAll(() => ctx.close());
+afterAll(() => ctx?.close());
 
 const list = (query = '', token?: string) => {
   const req = request(ctx.app).get(`/api/v1/products${query}`);

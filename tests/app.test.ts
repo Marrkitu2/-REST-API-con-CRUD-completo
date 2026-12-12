@@ -7,7 +7,7 @@ let ctx: Awaited<ReturnType<typeof createTestContext>>;
 beforeAll(async () => {
   ctx = await createTestContext();
 });
-afterAll(() => ctx.close());
+afterAll(() => ctx?.close());
 
 describe('aplicación', () => {
   it('GET /health comprueba la base de datos', async () => {

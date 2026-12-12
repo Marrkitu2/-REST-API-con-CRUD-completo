@@ -15,6 +15,20 @@ const EnvSchema = z.object({
   DB_USER: z.string().default('root'),
   DB_PASSWORD: z.string().default(''),
   DB_NAME: z.string().default('products_api'),
+  /** Conexión cifrada (TLS) con MySQL, recomendado en producción. */
+  DB_SSL: z
+    .enum(['true', 'false'])
+    .default('false')
+    .transform((value) => value === 'true'),
+  /**
+   * MySQL 8 autentica con caching_sha2_password: sin TLS, el cliente necesita
+   * pedir la clave pública del servidor. Actívalo solo en redes privadas
+   * (Docker Compose, CI). En producción usa DB_SSL=true.
+   */
+  DB_ALLOW_PUBLIC_KEY_RETRIEVAL: z
+    .enum(['true', 'false'])
+    .default('false')
+    .transform((value) => value === 'true'),
   /** Solo para SQLite: ruta del fichero o ":memory:". */
   DB_FILENAME: z.string().default(':memory:'),
 

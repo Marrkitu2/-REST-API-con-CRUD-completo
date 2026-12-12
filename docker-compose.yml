@@ -35,6 +35,8 @@ services:
       DB_USER: products
       DB_PASSWORD: products
       DB_NAME: products_api
+      # Red privada de Docker: se permite pedir la clave pública de MySQL (ver .env.example).
+      DB_ALLOW_PUBLIC_KEY_RETRIEVAL: 'true'
       # Cambia este secreto si vas a exponer la API fuera de tu ordenador.
       JWT_SECRET: cambia-este-secreto-por-uno-largo-y-aleatorio
       SEED_DEMO_DATA: 'true'

@@ -28,17 +28,22 @@ export function createDb(config: Config): Knex {
     });
   }
 
+  // allowPublicKeyRetrieval es una opción de mysql2 que los tipos de Knex aún no incluyen.
+  const connection = {
+    host: config.DB_HOST,
+    port: config.DB_PORT,
+    user: config.DB_USER,
+    password: config.DB_PASSWORD,
+    database: config.DB_NAME,
+    charset: 'utf8mb4',
+    timezone: 'Z',
+    ...(config.DB_SSL ? { ssl: { rejectUnauthorized: true } } : {}),
+    allowPublicKeyRetrieval: config.DB_ALLOW_PUBLIC_KEY_RETRIEVAL,
+  } as Knex.MySql2ConnectionConfig;
+
   return knex({
     client: 'mysql2',
-    connection: {
-      host: config.DB_HOST,
-      port: config.DB_PORT,
-      user: config.DB_USER,
-      password: config.DB_PASSWORD,
-      database: config.DB_NAME,
-      charset: 'utf8mb4',
-      timezone: 'Z',
-    },
+    connection,
     pool: { min: 0, max: 10 },
     migrations: { migrationSource },
   });

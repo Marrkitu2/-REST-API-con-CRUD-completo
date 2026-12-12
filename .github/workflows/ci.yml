@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node: [20, 22]
+        node: [22, 24]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -45,6 +45,7 @@ jobs:
       DB_USER: root
       DB_PASSWORD: root
       DB_NAME: products_api_test
+      DB_ALLOW_PUBLIC_KEY_RETRIEVAL: 'true'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
