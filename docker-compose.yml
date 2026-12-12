@@ -1,0 +1,46 @@
+# Levanta la API y MySQL con un solo comando:
+#   docker compose up --build
+# API: http://localhost:3000 · Documentación: http://localhost:3000/docs
+
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: products_api
+      MYSQL_USER: products
+      MYSQL_PASSWORD: products
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - '3306:3306'
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ['CMD', 'mysqladmin', 'ping', '-h', 'localhost', '-uproducts', '-pproducts']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PORT: 3000
+      DB_CLIENT: mysql2
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USER: products
+      DB_PASSWORD: products
+      DB_NAME: products_api
+      # Cambia este secreto si vas a exponer la API fuera de tu ordenador.
+      JWT_SECRET: cambia-este-secreto-por-uno-largo-y-aleatorio
+      SEED_DEMO_DATA: 'true'
+      LOG_LEVEL: info
+    ports:
+      - '3000:3000'
+
+volumes:
+  mysql-data:
